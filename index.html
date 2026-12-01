@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-accent="teal">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GymSystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // apply saved theme + language before paint (avoids a flash)
+    try {
+      var r = document.documentElement, t = localStorage.getItem("gym.theme"), a = localStorage.getItem("gym.accent"), l = localStorage.getItem("gym.lang");
+      if (t) r.dataset.theme = JSON.parse(t);
+      if (a) r.dataset.accent = JSON.parse(a);
+      if (l && JSON.parse(l) === "en") { r.lang = "en"; r.dir = "ltr"; }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- ================= LOGIN ================= -->
+  <section id="loginScreen" class="login">
+    <div class="login-media" aria-hidden="true">
+      <img id="loginBgImg" src="assets/login-bg.jpg" alt="" />
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Language / اللغة">
+      <span class="lang-switch-ico" id="loginGlobe"></span>
+      <button type="button" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </div>
+
+    <div class="login-hero">
+      <div class="eyebrow"><span class="live-dot"></span> <span data-en="Gym management">نظام إدارة الجيم</span></div>
+      <h1 id="loginHeroTitle">GymSystem</h1>
+      <p data-en="Members, check-ins, sales and money in one fast place for the whole team.">الأعضاء والحضور والمبيعات والحسابات في مكان واحد سريع لكل الفريق.</p>
+      <ul class="login-points">
+        <li><span>⚡</span> <em data-en="Check-in by barcode in under a second">تسجيل حضور بالباركود في أقل من ثانية</em></li>
+        <li><span>📈</span> <em data-en="Live revenue &amp; attendance insights">متابعة لحظية للإيرادات والحضور</em></li>
+        <li><span>🔔</span> <em data-en="Never miss an expiring membership">تنبيه بكل اشتراك قرّب يخلص</em></li>
+      </ul>
+    </div>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <img id="loginLogo" src="assets/logo.jpg" alt="" />
+        <div>
+          <h2 id="loginTitle">GymSystem</h2>
+          <span data-en="Welcome back! Sign in to continue.">أهلاً بيك! سجّل دخولك للمتابعة.</span>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="seg" role="radiogroup" data-en-aria="Login as" aria-label="الدخول بصفة">
+          <label><input type="radio" name="role" value="Admin" checked /><span data-en="Admin">مدير</span></label>
+          <label><input type="radio" name="role" value="Captain" /><span data-en="Captain">كابتن</span></label>
+        </div>
+
+        <div class="float">
+          <input id="loginUser" value="ahmed" autocomplete="username" placeholder=" " required dir="auto" />
+          <label for="loginUser" data-en="Username">اسم المستخدم</label>
+        </div>
+        <div class="float">
+          <input id="loginPass" type="password" value="123" autocomplete="current-password" placeholder=" " required />
+          <label for="loginPass" data-en="Password">كلمة المرور</label>
+          <button type="button" class="float-eye" id="togglePass"></button>
+        </div>
+
+        <div class="login-row">
+          <label class="check"><input type="checkbox" checked /> <span data-en="Remember me">تذكّرني</span></label>
+          <a href="#" id="forgotLink" data-en="Forgot password?">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="loginBtn"></button>
+      </form>
+      <div class="login-foot" data-en="Developed by Eng\ Ahmed Mohsen Elallaf">تطوير م/ أحمد محسن العلاف</div>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div id="app" class="app">
+    <aside class="sidebar" id="sidebar" data-en-aria="Main navigation" aria-label="القائمة الرئيسية">
+      <a class="side-brand" href="#dashboard" data-nav="dashboard">
+        <img id="logoImg" src="assets/logo.jpg" alt="" />
+        <div class="side-brand-text">
+          <strong id="brandText">GymSystem</strong>
+          <small data-en="Management suite">نظام الإدارة</small>
+        </div>
+      </a>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-foot">
+        <button class="side-collapse" id="btnCollapse" type="button"></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="btnMenu" type="button" data-en-aria="Open menu" aria-label="فتح القائمة"></button>
+        <div class="top-title">
+          <div class="crumbs" id="crumbs"></div>
+          <h1 id="pageTitle"></h1>
+        </div>
+
+        <button class="search-trigger" id="btnSearch" type="button">
+          <span class="search-ico"></span>
+          <span class="search-text" data-en="Search members, pages…">ابحث عن عضو أو صفحة…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="top-actions">
+          <a class="btn btn-primary btn-sm hide-sm" href="#attendance" data-nav="attendance" id="btnQuickCheck"></a>
+          <div class="pop-wrap">
+            <button class="icon-btn lang-btn" id="btnLang" type="button" data-en-aria="Change language" aria-label="تغيير اللغة"></button>
+            <div class="popover popover-lang" id="langPop"></div>
+          </div>
+          <button class="icon-btn" id="btnTheme" type="button" data-en-aria="Toggle theme" aria-label="تغيير الوضع"></button>
+          <div class="pop-wrap">
+            <button class="icon-btn" id="btnBell" type="button" data-en-aria="Notifications" aria-label="التنبيهات"><span class="bell-dot" id="bellDot"></span></button>
+            <div class="popover" id="bellPop"></div>
+          </div>
+          <div class="pop-wrap">
+            <button class="user-btn" id="btnUser" type="button">
+              <span class="avatar avatar-sm" id="userAvatar">A</span>
+              <span class="user-meta"><strong id="userName">ahmed</strong><small id="userRole"></small></span>
+            </button>
+            <div class="popover popover-user" id="userPop"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content"></main>
+
+      <footer class="foot">
+        <span data-en="Developed by Eng\ Ahmed Mohsen Elallaf">تطوير م/ أحمد محسن العلاف</span>
+        <span id="footBrand">GymSystem</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- command palette -->
+  <div class="overlay" id="cmdk" hidden>
+    <div class="cmdk" role="dialog" aria-modal="true" data-en-aria="Search" aria-label="بحث">
+      <div class="cmdk-input">
+        <span class="search-ico"></span>
+        <input id="cmdkInput" data-en-ph="Type a page, member name, ID or phone…" placeholder="اكتب اسم صفحة أو عضو أو رقم ID أو موبايل…" autocomplete="off" dir="auto" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdkList"></div>
+      <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> <em data-en="navigate">للتنقل</em></span><span><kbd>Enter</kbd> <em data-en="open">للفتح</em></span><span><kbd>Alt L</kbd> <em data-en="language">اللغة</em></span></div>
+    </div>
+  </div>
+
+  <!-- confirm modal -->
+  <div class="overlay" id="modal" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" id="modalBox"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
