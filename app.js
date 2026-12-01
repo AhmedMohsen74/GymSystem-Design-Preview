@@ -457,7 +457,7 @@
         <a class="card kpi" href="#clients" data-nav="clients">
           <div class="kpi-top"><span class="kpi-label">${L("إجمالي الأعضاء", "Total members")}</span><span class="kpi-ico">${icon("users")}</span></div>
           <div class="kpi-value num">${fmtNum(S.clients)}</div>
-          <div class="kpi-foot"><span class="delta up">${icon("up")} ${N("+" + S.newThisMonth)} <span>${L("الشهر ده", "this month")}</span></span>${spark([760, 768, 775, 781, 790, 797, 803, 818])}</div>
+          <div class="kpi-foot"><span class="delta up">${icon("up")} ${N("+" + S.newThisMonth)} <span>${L("الشهر ده", "this month")}</span></span>${spark([98, 104, 109, 112, 116, 120, 124, 128])}</div>
         </a>
         <a class="card kpi" href="#clients" data-nav="clients">
           <div class="kpi-top"><span class="kpi-label">${L("اشتراكات سارية", "Active memberships")}</span><span class="kpi-ico info">${icon("shield")}</span></div>
@@ -1300,7 +1300,7 @@
                 <button type="button" class="theme-opt" data-theme="dark"><div class="mock dark"><i></i></div>${L("داكن", "Dark")}</button>
                 <button type="button" class="theme-opt" data-theme="light"><div class="mock light"><i></i></div>${L("فاتح", "Light")}</button></div></div>
               <div class="field"><label>${L("اللون الأساسي", "Accent colour")}</label><div class="swatches" id="sAccent">${accents.map(([k, c, t]) => `<button type="button" class="swatch" data-accent="${k}" style="background:${c}" title="${t}" aria-label="${t}">${icon("check")}</button>`).join("")}</div>
-                <span class="hint">${L("اللون العنابي متناسق مع لوجو SAL.", "Crimson matches the SAL logo.")}</span></div>
+                <span class="hint">${L("اختار لون يناسب هوية الجيم.", "Pick a color that fits the gym brand.")}</span></div>
               <div class="field"><label>${L("اللغة", "Language")}</label><div class="theme-opts">
                 <button type="button" class="theme-opt ${isAr() ? "active" : ""}" data-lang="ar" lang="ar"><div class="mock dark" style="display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:#fff">ع</div>العربية</button>
                 <button type="button" class="theme-opt ${!isAr() ? "active" : ""}" data-lang="en" lang="en"><div class="mock dark" style="display:grid;place-items:center;font-size:1.2rem;font-weight:800;color:#fff">EN</div>English</button></div></div>

@@ -1,9 +1,9 @@
 window.GYM_DEMO = {
-  // Reference "today" for the demo so statuses (active / expiring / expired) stay meaningful
+  // Fake demo seed only — no real gym / member / DB data.
   today: "2026-03-27",
   brand: {
-    gymName: "SAL Weight GYM",
-    logo: "assets/logo.jpg",
+    gymName: "GymSystem",
+    logo: "assets/logo.svg",
     dashboard: "assets/dashboard.jpg",
     loginBg: "assets/login-bg.jpg",
     phone: "01000000000",
@@ -11,39 +11,38 @@ window.GYM_DEMO = {
     facebook: "",
     instagram: ""
   },
-  user: { name: "ahmed", role: "Admin" },
+  user: { name: "demo", role: "Admin" },
   stats: {
-    clients: 818, captains: 10, products: 12,
-    active: 642, expiring: 37, newThisMonth: 46,
-    checkinsToday: 47, revenueMonth: 48650, revenueToday: 3150
+    clients: 128, captains: 4, products: 8,
+    active: 96, expiring: 7, newThisMonth: 12,
+    checkinsToday: 18, revenueMonth: 18400, revenueToday: 950
   },
-  // last 12 months revenue (EGP) — Apr 2025 … Mar 2026
   revenueMonthly: [
-    { m: "Apr", v: 31200 }, { m: "May", v: 33800 }, { m: "Jun", v: 29400 }, { m: "Jul", v: 27100 },
-    { m: "Aug", v: 30500 }, { m: "Sep", v: 36900 }, { m: "Oct", v: 39200 }, { m: "Nov", v: 37600 },
-    { m: "Dec", v: 34100 }, { m: "Jan", v: 45800 }, { m: "Feb", v: 43900 }, { m: "Mar", v: 48650 }
+    { m: "Apr", v: 11200 }, { m: "May", v: 12800 }, { m: "Jun", v: 10400 }, { m: "Jul", v: 12100 },
+    { m: "Aug", v: 13500 }, { m: "Sep", v: 14900 }, { m: "Oct", v: 15200 }, { m: "Nov", v: 14600 },
+    { m: "Dec", v: 13100 }, { m: "Jan", v: 16800 }, { m: "Feb", v: 15900 }, { m: "Mar", v: 18400 }
   ],
-  expensesMonthly: [6200, 5900, 7100, 6400, 6800, 7300, 6900, 7600, 8200, 7400, 6900, 5150],
+  expensesMonthly: [2200, 1900, 2100, 2400, 1800, 2300, 2500, 2600, 2200, 2400, 1900, 2150],
   checkinsWeek: [
-    { d: "Sat", v: 71 }, { d: "Sun", v: 64 }, { d: "Mon", v: 82 }, { d: "Tue", v: 58 },
-    { d: "Wed", v: 77 }, { d: "Thu", v: 69 }, { d: "Fri", v: 47 }
+    { d: "Sat", v: 21 }, { d: "Sun", v: 14 }, { d: "Mon", v: 28 }, { d: "Tue", v: 18 },
+    { d: "Wed", v: 24 }, { d: "Thu", v: 19 }, { d: "Fri", v: 11 }
   ],
-  memberMix: { Men: 512, Women: 306 },
+  memberMix: { Men: 74, Women: 54 },
   clients: [
-    { id: 1201, name: "محمد علي", phone: "01001234567", captain: "C.Alaa", category: "Men", card: "12 M Session", start: "2026-01-01", end: "2026-04-01", attend: 8, notes: "" },
-    { id: 1202, name: "سارة حسن", phone: "01009876543", captain: "C.Alaa", category: "Women", card: "15 Day Women", start: "2026-02-01", end: "2026-02-16", attend: 4, notes: "VIP" },
-    { id: 1203, name: "كريم يوسف", phone: "01112345678", captain: "C.Omar", category: "Men", card: "Monthly", start: "2026-03-01", end: "2026-04-01", attend: 12, notes: "" },
-    { id: 1204, name: "نورا أحمد", phone: "01223456789", captain: "C.Alaa", category: "Women", card: "12 W Session", start: "2026-01-15", end: "2026-04-15", attend: 6, notes: "" },
-    { id: 1205, name: "حسام فتحي", phone: "01555666777", captain: "C.Omar", category: "Men", card: "15 Day Men", start: "2026-03-10", end: "2026-03-25", attend: 2, notes: "" },
-    { id: 1206, name: "يوسف إبراهيم", phone: "01014567890", captain: "C.Omar", category: "Men", card: "Monthly", start: "2026-03-05", end: "2026-04-05", attend: 9, notes: "Knee injury — light legs" },
-    { id: 1207, name: "مريم خالد", phone: "01287654321", captain: "C.Alaa", category: "Women", card: "Monthly", start: "2026-03-15", end: "2026-04-15", attend: 5, notes: "" },
-    { id: 1208, name: "عمر سامي", phone: "01155443322", captain: "C.Omar", category: "Men", card: "12 M Session", start: "2026-02-20", end: "2026-05-20", attend: 3, notes: "" },
-    { id: 1209, name: "هبة مصطفى", phone: "01066778899", captain: "C.Alaa", category: "Women", card: "15 Day Women", start: "2026-03-14", end: "2026-03-29", attend: 7, notes: "" },
-    { id: 1210, name: "أحمد رضا", phone: "01599887766", captain: "C.Omar", category: "Men", card: "15 Day Men", start: "2026-03-01", end: "2026-03-16", attend: 11, notes: "" }
+    { id: 101, name: "Alex Morgan", phone: "01000000001", captain: "Coach A", category: "Men", card: "12 M Session", start: "2026-01-01", end: "2026-04-01", attend: 8, notes: "" },
+    { id: 102, name: "Sam Rivera", phone: "01000000002", captain: "Coach A", category: "Women", card: "15 Day Women", start: "2026-02-01", end: "2026-02-16", attend: 4, notes: "VIP" },
+    { id: 103, name: "Jordan Lee", phone: "01000000003", captain: "Coach B", category: "Men", card: "Monthly", start: "2026-03-01", end: "2026-04-01", attend: 12, notes: "" },
+    { id: 104, name: "Taylor Brooks", phone: "01000000004", captain: "Coach A", category: "Women", card: "12 W Session", start: "2026-01-15", end: "2026-04-15", attend: 6, notes: "" },
+    { id: 105, name: "Casey Quinn", phone: "01000000005", captain: "Coach B", category: "Men", card: "15 Day Men", start: "2026-03-10", end: "2026-03-25", attend: 2, notes: "" },
+    { id: 106, name: "Riley Chen", phone: "01000000006", captain: "Coach B", category: "Men", card: "Monthly", start: "2026-03-05", end: "2026-04-05", attend: 9, notes: "" },
+    { id: 107, name: "Jamie Patel", phone: "01000000007", captain: "Coach A", category: "Women", card: "Monthly", start: "2026-03-15", end: "2026-04-15", attend: 5, notes: "" },
+    { id: 108, name: "Avery Kim", phone: "01000000008", captain: "Coach B", category: "Men", card: "12 M Session", start: "2026-02-20", end: "2026-05-20", attend: 3, notes: "" },
+    { id: 109, name: "Drew Santos", phone: "01000000009", captain: "Coach A", category: "Women", card: "15 Day Women", start: "2026-03-14", end: "2026-03-29", attend: 7, notes: "" },
+    { id: 110, name: "Blake Nguyen", phone: "01000000010", captain: "Coach B", category: "Men", card: "15 Day Men", start: "2026-03-01", end: "2026-03-16", attend: 11, notes: "" }
   ],
   captains: [
-    { id: 1, name: "C.Alaa", user: "C.Alaa", phone: "01001112222", clients: 420 },
-    { id: 2, name: "C.Omar", user: "C.Omar", phone: "01003334444", clients: 398 }
+    { id: 1, name: "Coach A", user: "coach.a", phone: "01000000111", clients: 64 },
+    { id: 2, name: "Coach B", user: "coach.b", phone: "01000000222", clients: 54 }
   ],
   products: [
     { barcode: 1001, name: "Whey Protein", price: 850, qty: 24 },
@@ -53,19 +52,19 @@ window.GYM_DEMO = {
     { barcode: 1005, name: "Water 1.5L", price: 15, qty: 120 }
   ],
   sales: [
-    { id: 91, date: "2026-03-27", buyer: "محمد علي", phone: "01001234567", barcode: 1001, qty: 1, discount: 0, total: 850 },
-    { id: 92, date: "2026-03-26", buyer: "كريم يوسف", phone: "01112345678", barcode: 1002, qty: 2, discount: 50, total: 850 },
-    { id: 93, date: "2026-03-25", buyer: "مريم خالد", phone: "01287654321", barcode: 1003, qty: 1, discount: 0, total: 120 }
+    { id: 91, date: "2026-03-27", buyer: "Alex Morgan", phone: "01000000001", barcode: 1001, qty: 1, discount: 0, total: 850 },
+    { id: 92, date: "2026-03-26", buyer: "Jordan Lee", phone: "01000000003", barcode: 1002, qty: 2, discount: 50, total: 850 },
+    { id: 93, date: "2026-03-25", buyer: "Jamie Patel", phone: "01000000007", barcode: 1003, qty: 1, discount: 0, total: 120 }
   ],
   expenses: [
-    { id: 11, name: "كهرباء", date: "2026-03-01", cost: 3200, by: "ahmed" },
-    { id: 12, name: "صيانة أجهزة", date: "2026-03-12", cost: 1500, by: "ahmed" },
-    { id: 13, name: "منظفات", date: "2026-03-20", cost: 450, by: "C.Alaa" }
+    { id: 11, name: "Electricity", date: "2026-03-01", cost: 1200, by: "demo" },
+    { id: 12, name: "Equipment service", date: "2026-03-12", cost: 800, by: "demo" },
+    { id: 13, name: "Cleaning supplies", date: "2026-03-20", cost: 250, by: "coach.a" }
   ],
   sessions: [
-    { id: 501, name: "ضيف يومي", phone: "01009998888", kind: "Day", price: 100, date: "2026-03-27", by: "C.Alaa" },
-    { id: 502, name: "تجربة", phone: "01112223333", kind: "Trial", price: 50, date: "2026-03-26", by: "C.Omar" },
-    { id: 503, name: "تدريب خاص", phone: "01223334444", kind: "Private", price: 300, date: "2026-03-26", by: "C.Omar" }
+    { id: 501, name: "Day guest", phone: "01000000991", kind: "Day", price: 100, date: "2026-03-27", by: "Coach A" },
+    { id: 502, name: "Trial guest", phone: "01000000992", kind: "Trial", price: 50, date: "2026-03-26", by: "Coach B" },
+    { id: 503, name: "Private session", phone: "01000000993", kind: "Private", price: 300, date: "2026-03-26", by: "Coach B" }
   ],
   cards: [
     { id: 1, name: "12 M Session", category: "Men", price: 1200 },
@@ -79,29 +78,29 @@ window.GYM_DEMO = {
     { id: 2, name: "Women" }
   ],
   admins: [
-    { id: 1, name: "Ahmed Mohsen", user: "ahmed" },
+    { id: 1, name: "Demo Admin", user: "demo" },
     { id: 2, name: "Manager", user: "manager" }
   ],
   attendanceHistory: [
-    { id: 1201, name: "محمد علي", start: "2026-01-01", end: "2026-04-01", count: 8 },
-    { id: 1202, name: "سارة حسن", start: "2026-02-01", end: "2026-02-16", count: 4 },
-    { id: 1203, name: "كريم يوسف", start: "2026-03-01", end: "2026-04-01", count: 12 },
-    { id: 1204, name: "نورا أحمد", start: "2026-01-15", end: "2026-04-15", count: 6 },
-    { id: 1205, name: "حسام فتحي", start: "2026-03-10", end: "2026-03-25", count: 2 },
-    { id: 1206, name: "يوسف إبراهيم", start: "2026-03-05", end: "2026-04-05", count: 9 },
-    { id: 1207, name: "مريم خالد", start: "2026-03-15", end: "2026-04-15", count: 5 }
+    { id: 101, name: "Alex Morgan", start: "2026-01-01", end: "2026-04-01", count: 8 },
+    { id: 102, name: "Sam Rivera", start: "2026-02-01", end: "2026-02-16", count: 4 },
+    { id: 103, name: "Jordan Lee", start: "2026-03-01", end: "2026-04-01", count: 12 },
+    { id: 104, name: "Taylor Brooks", start: "2026-01-15", end: "2026-04-15", count: 6 },
+    { id: 105, name: "Casey Quinn", start: "2026-03-10", end: "2026-03-25", count: 2 },
+    { id: 106, name: "Riley Chen", start: "2026-03-05", end: "2026-04-05", count: 9 },
+    { id: 107, name: "Jamie Patel", start: "2026-03-15", end: "2026-04-15", count: 5 }
   ],
   attendanceToday: [
-    { id: 1207, name: "مريم خالد", time: "11:20", card: "Monthly", attend: 5 },
-    { id: 1204, name: "نورا أحمد", time: "10:03", card: "12 W Session", attend: 6 },
-    { id: 1201, name: "محمد علي", time: "09:15", card: "12 M Session", attend: 8 },
-    { id: 1203, name: "كريم يوسف", time: "08:42", card: "Monthly", attend: 12 }
+    { id: 107, name: "Jamie Patel", time: "11:20", card: "Monthly", attend: 5 },
+    { id: 104, name: "Taylor Brooks", time: "10:03", card: "12 W Session", attend: 6 },
+    { id: 101, name: "Alex Morgan", time: "09:15", card: "12 M Session", attend: 8 },
+    { id: 103, name: "Jordan Lee", time: "08:42", card: "Monthly", attend: 12 }
   ],
   payments: [
-    { name: "محمد علي", date: "2026-03-01", amount: 1200 },
-    { name: "سارة حسن", date: "2026-03-05", amount: 500 },
-    { name: "كريم يوسف", date: "2026-03-10", amount: 900 },
-    { name: "مريم خالد", date: "2026-03-15", amount: 900 },
-    { name: "هبة مصطفى", date: "2026-03-14", amount: 500 }
+    { name: "Alex Morgan", date: "2026-03-01", amount: 1200 },
+    { name: "Sam Rivera", date: "2026-03-05", amount: 500 },
+    { name: "Jordan Lee", date: "2026-03-10", amount: 900 },
+    { name: "Jamie Patel", date: "2026-03-15", amount: 900 },
+    { name: "Drew Santos", date: "2026-03-14", amount: 500 }
   ]
 };
